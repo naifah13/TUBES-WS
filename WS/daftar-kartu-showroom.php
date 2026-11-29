@@ -16,6 +16,7 @@ $daftarLogo = [
     'mazda'         => 'mazda.jpg',
     'isuzu'         => 'isuzu.jpg',
     'chery'         => 'chery.jpg',
+    'jaecoo'        => 'jaecoo.jpg',
     'vespa'         => 'vespa.jpg',
     'dfsk'          => 'dfsk.jpg',
     'ford'          => 'ford.jpg',

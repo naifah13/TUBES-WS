@@ -821,34 +821,40 @@ $daftar_saran = array_values(array_unique($daftar_saran));
 </section>
 
 <!-- BAGIAN TENTANG VROOM -->
-<section class="about-section" id="tentang">
+<section class="about-section" id="tentang" aria-labelledby="about-title" data-about>
 
     <div class="about-container">
 
-        <div class="about-logo">
-            <img src="images/vroom.svg" alt="Logo Vroom">
+        <div class="about-logo about-anim-logo">
+            <img src="images/vroom.svg" alt="Logo vroom">
         </div>
 
-        <h2>Tentang <span>vroom.</span></h2>
+        <p class="about-eyebrow about-anim">Tentang kami</p>
 
-        <div class="about-heading-line"></div>
+        <h2 id="about-title" class="about-anim">Tentang <span>vroom.</span></h2>
 
-        <p class="about-intro">
+        <div class="about-heading-line about-anim"></div>
+
+        <p class="about-intro about-anim">
             Temukan showroom kendaraan di Sumatera Utara
             dengan lebih mudah bersama vroom.
         </p>
 
         <div class="about-description">
-
-            <p>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. 
+            <p class="about-anim">
+                <strong>vroom.</strong> adalah aplikasi pencarian showroom mobil dan motor berbasis
+                <strong>Web Semantik</strong> di Sumatera Utara. Kamu bisa mencari berdasarkan model
+                kendaraan, merek, maupun wilayah, lalu melihat informasi showroom, status operasional,
+                katalog kendaraan, hingga rute perjalanan, semuanya di satu tempat.
             </p>
-
-            <p>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-            </p>
-
         </div>
+
+        <ul class="about-angka" aria-label="vroom dalam angka">
+            <li class="about-anim"><strong data-hitung="279">279</strong><span>Showroom</span></li>
+            <li class="about-anim"><strong data-hitung="27">27</strong><span>Kabupaten &amp; kota</span></li>
+            <li class="about-anim"><strong data-hitung="148">148</strong><span>Showroom mobil</span></li>
+            <li class="about-anim"><strong data-hitung="131">131</strong><span>Showroom motor</span></li>
+        </ul>
 
     </div>
 
@@ -939,6 +945,7 @@ $daftar_saran = array_values(array_unique($daftar_saran));
 <script src="js/layout.js" defer></script>
 <script src="js/autocomplete.js" defer></script>
 <script src="js/animasi-card.js" defer></script>
+<script src="js/tentang.js" defer></script>
 
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous" defer></script>

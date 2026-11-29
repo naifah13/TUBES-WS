@@ -1,13 +1,36 @@
+/* =========================================================
+   Bagian "Tentang vroom." di beranda (tata letak tengah)
+   ========================================================= */
+
 .about-section {
-  padding: 90px 5% 100px;
+  position: relative;
+  overflow: hidden;
+  padding: 100px 5% 110px;
   background: #edf2f4;
   color: #2b2d42;
   text-align: center;
   scroll-margin-top: 100px;
 }
 
+/* Lingkaran dekoratif lembut di belakang logo */
+.about-section::before {
+  position: absolute;
+  top: -120px;
+  left: 50%;
+  width: 640px;
+  height: 640px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle at center, transparent 0 46px, rgba(43, 45, 66, 0.05) 47px 48px
+  );
+  transform: translateX(-50%);
+  content: "";
+  pointer-events: none;
+}
+
 .about-container {
-  max-width: 850px;
+  position: relative;
+  max-width: 920px;
   margin: 0 auto;
 }
 
@@ -18,11 +41,11 @@
   width: 128px;
   height: 128px;
   overflow: hidden;
-  margin: 0 auto 28px;
+  margin: 0 auto 26px;
   border: 5px solid #ffffff;
   border-radius: 50%;
   background: #2b2d42;
-  box-shadow: 0 10px 28px rgba(43, 45, 66, 0.15);
+  box-shadow: 0 14px 34px rgba(43, 45, 66, 0.2);
 }
 
 .about-logo img {
@@ -33,11 +56,24 @@
 }
 
 .about-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   margin-bottom: 10px;
   color: #d90429;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+.about-eyebrow::before,
+.about-eyebrow::after {
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background: #d90429;
+  content: "";
 }
 
 .about-section h2 {
@@ -62,7 +98,7 @@
 
 .about-intro {
   max-width: 620px;
-  margin: 0 auto 28px;
+  margin: 0 auto 18px;
   color: #2b2d42;
   font-size: 17px;
   font-weight: 600;
@@ -70,13 +106,108 @@
 }
 
 .about-description {
-  display: grid;
-  gap: 18px;
-  max-width: 760px;
+  max-width: 720px;
   margin: 0 auto;
-  color: #667287;
-  font-size: 14px;
+  color: #5f6b80;
+  font-size: 14.5px;
   line-height: 1.9;
+}
+
+.about-description strong {
+  color: #2b2d42;
+  font-weight: 700;
+}
+
+/* ---------- vroom dalam angka ---------- */
+
+.about-angka {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  max-width: 780px;
+  margin: 38px auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-angka li {
+  padding: 20px 12px 18px;
+  border: 1px solid #dce3e8;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 10px 26px rgba(43, 45, 66, 0.06);
+}
+
+.about-angka strong {
+  display: block;
+  color: #2b2d42;
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.about-angka strong::after {
+  color: #ef233c;
+  content: ".";
+}
+
+.about-angka span {
+  display: block;
+  margin-top: 6px;
+  color: #6b7488;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+/* =========================================================
+   Animasi masuk (diaktifkan oleh js/tentang.js)
+   Tanpa JavaScript, semua konten tetap tampil normal.
+   ========================================================= */
+
+.about-siap .about-anim,
+.about-siap .about-anim-logo {
+  opacity: 0;
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--tunda, 0s);
+}
+
+.about-siap .about-anim {
+  transform: translateY(28px);
+}
+
+.about-siap .about-heading-line {
+  transform: scaleX(0);
+}
+
+.about-siap .about-anim-logo {
+  transform: scale(0.5) rotate(-20deg);
+}
+
+.about-siap .about-anim.about-muncul,
+.about-siap .about-anim-logo.about-muncul {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-siap .about-anim,
+  .about-siap .about-anim-logo {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------- Responsif ---------- */
+
+@media (max-width: 760px) {
+  .about-angka {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 700px) {
@@ -95,6 +226,6 @@
   }
 
   .about-description {
-    font-size: 13px;
+    font-size: 13.5px;
   }
-}   
+}
