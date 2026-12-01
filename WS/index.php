@@ -901,27 +901,105 @@ $daftar_saran = array_values(array_unique($daftar_saran));
         </div>
 
 
-        <!-- JELAJAHI SHOWROOM -->
+        <!-- SHOWROOM PILIHAN (carousel) -->
+        <?php
+        $showroom_pilihan = [
+            [
+                'uri' => 'http://www.example.org/showroom#Showroom98',
+                'nama' => 'Mitsubishi DIPO Medan Ringroad',
+                'merek' => 'Mitsubishi',
+                'kategori' => 'Mobil',
+                'alamat' => 'Jl. Gagak Hitam No.35 A, Medan',
+                'rating' => '5,0',
+                'foto' => 'mitsubishi_ringroad.jpg',
+            ],
+            [
+                'uri' => 'http://www.example.org/showroom#Showroom29',
+                'nama' => 'BMW & MINI Cooper Official Medan Consultant Care',
+                'merek' => 'BMW & MINI',
+                'kategori' => 'Mobil',
+                'alamat' => 'Jl. Mongonsidi No.52, Medan',
+                'rating' => '4,8',
+                'foto' => 'bmw_mongonsidi.jpg',
+            ],
+            [
+                'uri' => 'http://www.example.org/showroom#Showroom48',
+                'nama' => 'Astra Daihatsu Medan SM Raja',
+                'merek' => 'Daihatsu',
+                'kategori' => 'Mobil',
+                'alamat' => 'Jl. Sisingamangaraja No.170, Medan',
+                'rating' => '4,6',
+                'foto' => 'daihatsu_smraja.jpg',
+            ],
+            [
+                'uri' => 'http://www.example.org/showroom#Showroom257',
+                'nama' => 'MPM Motor Medan',
+                'merek' => 'Honda',
+                'kategori' => 'Motor',
+                'alamat' => 'Jl. Sisingamangaraja Km 10,5, Medan Amplas',
+                'rating' => '5,0',
+                'foto' => 'mpmmotormedan_smraja.jpg',
+            ],
+            [
+                'uri' => 'http://www.example.org/showroom#Showroom133',
+                'nama' => 'Toyota Auto 2000 Sisingamaraja',
+                'merek' => 'Toyota',
+                'kategori' => 'Mobil',
+                'alamat' => 'Jl. Sisingamangaraja No.8, Medan',
+                'rating' => '4,7',
+                'foto' => 'toyota_smraja.jpg',
+            ],
+        ];
+        $esc_footer = static fn(string $teks): string => htmlspecialchars($teks, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+        ?>
         <div class="footer-column footer-explore">
 
-            <h3>Jelajahi Showroom</h3>
+            <h3>Showroom Pilihan</h3>
 
             <div class="footer-heading-line"></div>
 
-            <div class="footer-explore-card">
+            <div class="fs-carousel" data-fs-carousel role="region"
+                aria-roledescription="carousel" aria-label="Showroom pilihan">
 
-                <img
-                    src="images/banner.jpg"
-                    alt="Deretan kendaraan di dalam showroom"
-                    loading="lazy"
-                >
+                <div class="fs-viewport">
+                    <div class="fs-track" data-fs-track aria-live="polite">
+                        <?php foreach ($showroom_pilihan as $i => $s): ?>
+                            <a class="fs-slide"
+                                href="detail.php?uri=<?= rawurlencode($s['uri']) ?>"
+                                aria-roledescription="slide"
+                                aria-label="<?= ($i + 1) . ' dari ' . count($showroom_pilihan) . ': ' . $esc_footer($s['nama']) ?>"
+                                data-fs-slide>
+                                <span class="fs-foto">
+                                    <img src="images/rekomendasi%20showroom/<?= rawurlencode($s['foto']) ?>"
+                                        alt="Gedung <?= $esc_footer($s['nama']) ?>"
+                                        <?= $i === 0 ? '' : 'loading="lazy"' ?>>
+                                    <span class="fs-badge fs-badge-<?= strtolower($s['kategori']) ?>"><?= $esc_footer($s['kategori']) ?></span>
+                                    <span class="fs-rating"><span aria-hidden="true">★</span> <?= $esc_footer($s['rating']) ?></span>
+                                </span>
+                                <span class="fs-info">
+                                    <span class="fs-merek"><?= $esc_footer($s['merek']) ?></span>
+                                    <strong class="fs-nama"><?= $esc_footer($s['nama']) ?></strong>
+                                    <span class="fs-alamat"><?= $esc_footer($s['alamat']) ?></span>
+                                    <span class="fs-lihat">Lihat detail <span aria-hidden="true">→</span></span>
+                                </span>
+                            </a>
+                        <?php endforeach; ?>
+                    </div>
 
-                <div class="footer-explore-content">
-                    <p>Temukan showroom pilihanmu di Sumatera Utara.</p>
+                    <button type="button" class="fs-nav fs-prev" data-fs-prev aria-label="Showroom sebelumnya">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+                    </button>
+                    <button type="button" class="fs-nav fs-next" data-fs-next aria-label="Showroom berikutnya">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                    </button>
+                </div>
 
-                    <a href="#hasil">
-                        Lihat Showroom <span aria-hidden="true">→</span>
-                    </a>
+                <div class="fs-dots" data-fs-dots>
+                    <?php foreach ($showroom_pilihan as $i => $s): ?>
+                        <button type="button" class="fs-dot" data-fs-dot="<?= $i ?>"
+                            aria-label="Tampilkan <?= $esc_footer($s['nama']) ?>"
+                            <?= $i === 0 ? 'aria-current="true"' : '' ?>><span></span></button>
+                    <?php endforeach; ?>
                 </div>
 
             </div>
@@ -946,6 +1024,7 @@ $daftar_saran = array_values(array_unique($daftar_saran));
 <script src="js/autocomplete.js" defer></script>
 <script src="js/animasi-card.js" defer></script>
 <script src="js/tentang.js" defer></script>
+<script src="js/footer-showroom.js" defer></script>
 
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous" defer></script>

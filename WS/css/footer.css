@@ -121,53 +121,6 @@ footer p {
   color: #ff8392;
 }
 
-.footer-explore-card {
-  overflow: hidden;
-  margin-top: 22px;
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.07);
-}
-
-.footer-explore-card img {
-  display: block;
-  width: 100%;
-  height: 145px;
-  object-fit: cover;
-}
-
-.footer-explore-content {
-  padding: 16px;
-}
-
-.vroom-footer .footer-explore-content p {
-  margin: 0 0 10px;
-  color: #e2e6ed;
-  font-size: 12px;
-  line-height: 1.7;
-  opacity: 1;
-}
-
-.footer-explore-content a {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: #ff9aa5;
-  font-size: 12px;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.footer-explore-content a:hover,
-.footer-explore-content a:focus-visible {
-  color: #ffffff;
-}
-
-.footer-explore-content a span {
-  font-size: 17px;
-  line-height: 1;
-}
-
 .footer-bottom {
   padding: 20px 5%;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
@@ -204,10 +157,6 @@ footer p {
     grid-column: auto;
     max-width: none;
   }
-
-  .footer-explore-card img {
-    height: 160px;
-  }
 }
 
 .footer-brand,
@@ -220,3 +169,271 @@ footer p {
 .footer-heading-line {
   margin-top: 14px;
 }
+
+/* =========================================================
+   Showroom pilihan (carousel di footer)
+   ========================================================= */
+
+.fs-carousel {
+  margin-top: 22px;
+}
+
+.fs-viewport {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 18px 40px rgba(10, 12, 24, 0.28);
+}
+
+.fs-track {
+  display: flex;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.fs-slide {
+  display: block;
+  flex: 0 0 100%;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.fs-foto {
+  position: relative;
+  display: block;
+  height: 160px;
+  overflow: hidden;
+}
+
+.fs-foto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.06);
+  transition: transform 6s ease;
+}
+
+.fs-slide.fs-aktif .fs-foto img {
+  transform: scale(1);
+}
+
+.fs-foto::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 22, 36, 0) 45%, rgba(20, 22, 36, 0.55) 100%);
+  content: "";
+}
+
+.fs-badge,
+.fs-rating {
+  position: absolute;
+  z-index: 1;
+  top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  backdrop-filter: blur(6px);
+}
+
+.fs-badge {
+  left: 10px;
+  background: rgba(217, 4, 41, 0.9);
+  color: #fff;
+}
+
+.fs-badge-motor {
+  background: rgba(17, 100, 128, 0.92);
+}
+
+.fs-rating {
+  right: 10px;
+  background: rgba(20, 22, 36, 0.72);
+  color: #fff;
+}
+
+.fs-rating span {
+  color: #ffca72;
+}
+
+.fs-info {
+  display: grid;
+  gap: 3px;
+  padding: 14px 16px 16px;
+}
+
+.fs-merek {
+  color: #ff8392;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.fs-nama {
+  display: -webkit-box;
+  overflow: hidden;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.fs-alamat {
+  overflow: hidden;
+  color: #c4cbd5;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fs-lihat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  color: #ff9aa5;
+  font-size: 12px;
+  font-weight: 700;
+  transition: color 0.2s ease, gap 0.2s ease;
+}
+
+.fs-slide:hover .fs-lihat,
+.fs-slide:focus-visible .fs-lihat {
+  gap: 10px;
+  color: #fff;
+}
+
+.fs-slide:focus-visible {
+  outline: 2px solid #ff8392;
+  outline-offset: -2px;
+}
+
+.fs-nav {
+  position: absolute;
+  z-index: 2;
+  top: 80px;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  background: rgba(20, 22, 36, 0.55);
+  color: #fff;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(-50%);
+  backdrop-filter: blur(6px);
+  transition: opacity 0.25s ease, background 0.2s ease;
+}
+
+.fs-nav svg {
+  width: 16px;
+  height: 16px;
+}
+
+.fs-prev {
+  left: 10px;
+}
+
+.fs-next {
+  right: 10px;
+}
+
+.fs-viewport:hover .fs-nav,
+.fs-nav:focus-visible {
+  opacity: 1;
+}
+
+.fs-nav:hover {
+  background: #d90429;
+  border-color: #d90429;
+}
+
+.fs-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.fs-dot {
+  display: grid;
+  width: 22px;
+  height: 18px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.fs-dot span {
+  display: block;
+  width: 7px;
+  height: 7px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.3);
+  transition: width 0.3s ease, background 0.3s ease;
+}
+
+.fs-dot[aria-current="true"] {
+  width: 34px;
+}
+
+.fs-dot[aria-current="true"] span {
+  position: relative;
+  width: 28px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Garis progres pada titik aktif */
+.fs-dot[aria-current="true"] span::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #ef233c;
+  transform-origin: left center;
+  content: "";
+  animation: fs-progres var(--fs-durasi, 5s) linear forwards;
+}
+
+.fs-carousel.fs-jeda .fs-dot[aria-current="true"] span::after {
+  animation-play-state: paused;
+}
+
+@keyframes fs-progres {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (hover: none) {
+  .fs-nav {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fs-track,
+  .fs-foto img {
+    transition: none;
+  }
+
+  .fs-dot[aria-current="true"] span::after {
+    animation: none;
+    transform: none;
+  }
+}
+
