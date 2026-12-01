@@ -138,6 +138,7 @@ if ($baris) {
     <link rel="stylesheet" href="css/kendaraan-showroom.css?v=1">
     <link rel="stylesheet" href="css/riwayat-showroom.css?v=2">
     <link rel="stylesheet" href="css/rute-showroom.css?v=3">
+    <link rel="stylesheet" href="css/interaksi.css?v=2">
 </head>
 <body>
 <header class="vroom-header">
@@ -556,6 +557,7 @@ if ($baris) {
 <script src="js/kendaraan-showroom.js?v=1" defer></script>
 <script src="js/riwayat-showroom.js?v=3" defer></script>
 <script src="js/footer-showroom.js" defer></script>
+<script src="js/interaksi.js" defer></script>
 <?php if (!empty($koordinat)): ?>
     <?php if (!$pakai_google): ?>
         <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
