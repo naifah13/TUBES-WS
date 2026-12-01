@@ -2,29 +2,29 @@
    Interaksi & animasi halaman utama vroom.
    Dipakai bersama js/interaksi.js
    ========================================================= */
-
+ 
 /* ---------- 1. Halaman muncul pelan saat dibuka ---------- */
 body {
   animation: vroomHalamanMasuk 0.6s ease both;
 }
-
+ 
 @keyframes vroomHalamanMasuk {
   from { opacity: 0; }
   to   { opacity: 1; }
 }
-
+ 
 /* ---------- 2. Isi hero muncul bergantian ---------- */
 .vroom-hero-content > * {
   animation: vroomIntroNaik 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
-
+ 
 .vroom-hero-content > *:nth-child(1) { animation-delay: 0.15s; }
 .vroom-hero-content > *:nth-child(2) { animation-delay: 0.3s; }
 .vroom-hero-content > *:nth-child(3) { animation-delay: 0.45s; }
 .vroom-hero-content > *:nth-child(4) { animation-delay: 0.6s; }
 .vroom-hero-content > *:nth-child(5) { animation-delay: 0.75s; }
 .vroom-hero-content > *:nth-child(6) { animation-delay: 0.9s; }
-
+ 
 @keyframes vroomIntroNaik {
   from {
     opacity: 0;
@@ -37,12 +37,12 @@ body {
     filter: none;
   }
 }
-
+ 
 /* dipakai JS untuk memutar ulang intro saat logo diklik */
 .vroom-hero.vroom-intro-ulang .vroom-hero-content > * {
   animation: none;
 }
-
+ 
 /* Judul "vroom." berkilau pelan */
 .vroom-hero h2 {
   animation-name: vroomIntroNaik, vroomJudulBersinar;
@@ -52,12 +52,12 @@ body {
   animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1), ease-in-out;
   animation-fill-mode: both, none;
 }
-
+ 
 @keyframes vroomJudulBersinar {
   0%, 100% { text-shadow: 0 5px 24px rgba(0, 0, 0, 0.2); }
   50%      { text-shadow: 0 0 28px rgba(255, 255, 255, 0.35), 0 5px 24px rgba(0, 0, 0, 0.2); }
 }
-
+ 
 /* ---------- 3. Navbar berubah saat halaman digulir ---------- */
 .vroom-header {
   transition:
@@ -66,25 +66,23 @@ body {
     min-height 0.35s ease,
     padding 0.35s ease;
 }
-
+ 
 .vroom-header.vroom-header-gulir {
   min-height: 70px;
   padding-top: 8px;
   padding-bottom: 8px;
-  background: rgba(43, 45, 66, 0.82);
+  background: #2b2d42;
   box-shadow: 0 10px 30px rgba(10, 12, 24, 0.35);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
 }
-
+ 
 .vroom-brand img {
   transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-
+ 
 .vroom-brand:hover img {
   transform: rotate(-12deg) scale(1.08);
 }
-
+ 
 /* ---------- 4. Tombol Cari: gradasi bergerak + kilau ---------- */
 .search-bar-nav button.submit-search {
   position: relative;
@@ -94,13 +92,13 @@ body {
   background-size: 300% 100%;
   animation: vroomGradasiJalan 6s ease-in-out infinite;
 }
-
+ 
 .search-bar-nav button.submit-search:hover {
   background: linear-gradient(105deg, #b70c29, #f12d47, #ff8a95, #f12d47, #b70c29);
   background-size: 300% 100%;
   animation-duration: 2.2s;
 }
-
+ 
 /* garis cahaya yang menyapu tombol */
 .search-bar-nav button.submit-search::after {
   content: "";
@@ -115,17 +113,17 @@ body {
   animation: vroomSapuCahaya 3.8s ease-in-out infinite;
   pointer-events: none;
 }
-
+ 
 @keyframes vroomGradasiJalan {
   0%, 100% { background-position: 0% 50%; }
   50%      { background-position: 100% 50%; }
 }
-
+ 
 @keyframes vroomSapuCahaya {
   0%, 55% { left: -60%; }
   100%    { left: 130%; }
 }
-
+ 
 /* titik kilau kecil (dibuat oleh JS) */
 .vroom-kilau {
   position: absolute;
@@ -138,23 +136,23 @@ body {
   pointer-events: none;
   animation: vroomKilau 1.1s ease-out forwards;
 }
-
+ 
 @keyframes vroomKilau {
   0%   { opacity: 0; transform: scale(0.3); }
   30%  { opacity: 1; transform: scale(1); }
   100% { opacity: 0; transform: translateY(-10px) scale(0.4); }
 }
-
+ 
 /* ---------- 5. Panah ke bawah memantul ---------- */
 .vroom-scroll svg {
   animation: vroomPantul 1.8s ease-in-out infinite;
 }
-
+ 
 @keyframes vroomPantul {
   0%, 100% { transform: translateY(-3px); }
   50%      { transform: translateY(4px); }
 }
-
+ 
 /* ---------- 6. Mobil kecil yang mengikuti kursor ---------- */
 .vroom-kursor {
   position: fixed;
@@ -169,11 +167,11 @@ body {
   will-change: transform;
   transition: opacity 0.3s ease;
 }
-
+ 
 .vroom-kursor.vroom-kursor-tampil {
   opacity: 0.85;
 }
-
+ 
 .vroom-kursor svg {
   display: block;
   width: 100%;
@@ -181,11 +179,11 @@ body {
   filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35)) blur(0.4px);
   transition: transform 0.25s ease;
 }
-
+ 
 .vroom-kursor.vroom-kursor-kiri svg {
   transform: scaleX(-1);
 }
-
+ 
 /* debu/kilau di belakang mobil */
 .vroom-jejak {
   position: fixed;
@@ -200,12 +198,12 @@ body {
   pointer-events: none;
   animation: vroomJejak 0.9s ease-out forwards;
 }
-
+ 
 @keyframes vroomJejak {
   from { opacity: 0.9; transform: translate(var(--x), var(--y)) scale(1); }
   to   { opacity: 0;   transform: translate(calc(var(--x) + var(--dx)), calc(var(--y) + var(--dy))) scale(0.2); }
 }
-
+ 
 /* ---------- 7. Tirai saat logo / Beranda diklik ---------- */
 .vroom-tirai {
   position: fixed;
@@ -218,12 +216,12 @@ body {
   pointer-events: none;
   transition: opacity 0.35s ease;
 }
-
+ 
 .vroom-tirai.vroom-tirai-tutup {
   opacity: 1;
   pointer-events: auto;
 }
-
+ 
 /* ---------- Hormati pengguna yang mematikan animasi ---------- */
 @media (prefers-reduced-motion: reduce) {
   body,
@@ -234,10 +232,11 @@ body {
   .vroom-scroll svg {
     animation: none !important;
   }
-
+ 
   .vroom-kursor,
   .vroom-jejak,
   .vroom-kilau {
     display: none !important;
   }
 }
+ 
