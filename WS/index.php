@@ -334,6 +334,7 @@ $daftar_saran = array_values(array_unique($daftar_saran));
     <link rel="stylesheet" href="chatbot/vroom-bot.css?v=2">
     <link rel="stylesheet" href="css/status-showroom.css?v=1">
     <link rel="stylesheet" href="css/riwayat-showroom.css?v=3">
+    <link rel="stylesheet" href="css/interaksi.css?v=1">
 </head>
 
 
@@ -746,74 +747,45 @@ $daftar_saran = array_values(array_unique($daftar_saran));
 </section>
 
     <!-- BAGIAN TIM VROOM -->
-<section class="team-section" id="tim">
+<section class="team-section" id="tim" aria-labelledby="team-title" data-team>
 
     <div class="team-container">
 
         <div class="team-heading">
-            <h2>Tim <span>Kami</span></h2>
+            <h2 id="team-title" class="team-anim">Tim <span>Kami</span></h2>
 
-            <div class="team-heading-line"></div>
+            <div class="team-heading-line team-anim"></div>
 
-            <p class="team-description">
+            <p class="team-description team-anim">
                 Empat orang di balik pengembangan vroom.
             </p>
         </div>
 
+        <?php
+        $anggota_tim = [
+            ['nama' => 'Tabhita', 'nim' => '251402023', 'foto' => 'tabhita.png'],
+            ['nama' => 'Nadine', 'nim' => '251402050', 'foto' => 'nadine.png'],
+            ['nama' => 'Jevine', 'nim' => '251402085', 'foto' => 'jevine.png'],
+            ['nama' => 'Dwi', 'nim' => '251402088', 'foto' => 'dwi.png'],
+        ];
+        ?>
         <div class="team-grid">
+            <?php foreach ($anggota_tim as $i => $orang): ?>
+                <article class="team-card team-anim">
+                    <span class="team-urutan" aria-hidden="true"><?= sprintf('%02d', $i + 1) ?></span>
 
-            <article class="team-card">
-                <div class="team-photo">
-                    <img
-                        src="images/tim/tabhita.png"
-                        alt="Foto Tabhita"
-                        loading="lazy"
-                    >
-                </div>
+                    <div class="team-photo">
+                        <img
+                            src="images/tim/<?= htmlspecialchars($orang['foto'], ENT_QUOTES, 'UTF-8') ?>"
+                            alt="Foto <?= htmlspecialchars($orang['nama'], ENT_QUOTES, 'UTF-8') ?>"
+                            loading="lazy"
+                        >
+                    </div>
 
-                <h3>Tabhita</h3>
-                <h4>251402023</h4>
-            </article>
-
-            <article class="team-card">
-                <div class="team-photo">
-                    <img
-                        src="images/tim/nadine.png"
-                        alt="Foto Nadine"
-                        loading="lazy"
-                    >
-                </div>
-
-                <h3>Nadine</h3>
-                <h4>251402050</h4>
-            </article>
-
-            <article class="team-card">
-                <div class="team-photo">
-                    <img
-                        src="images/tim/jevine.png"
-                        alt="Foto Jevine"
-                        loading="lazy"
-                    >
-                </div>
-
-                <h3>Jevine</h3>
-                <h4>251402085</h4>
-            </article>
-
-            <article class="team-card">
-                <div class="team-photo">
-                    <img
-                        src="images/tim/dwi.png"
-                        alt="Foto Dwi"
-                        loading="lazy"
-                    >
-                </div>
-
-                <h3>Dwi</h3>
-                <h4>251402088</h4>
-            </article>
-
+                    <h3><?= htmlspecialchars($orang['nama'], ENT_QUOTES, 'UTF-8') ?></h3>
+                    <p class="team-nim"><?= htmlspecialchars($orang['nim'], ENT_QUOTES, 'UTF-8') ?></p>
+                </article>
+            <?php endforeach; ?>
         </div>
 
     </div>
@@ -1025,6 +997,8 @@ $daftar_saran = array_values(array_unique($daftar_saran));
 <script src="js/animasi-card.js" defer></script>
 <script src="js/tentang.js" defer></script>
 <script src="js/footer-showroom.js" defer></script>
+<script src="js/tim.js" defer></script>
+<script src="js/interaksi.js" defer></script>
 
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous" defer></script>
